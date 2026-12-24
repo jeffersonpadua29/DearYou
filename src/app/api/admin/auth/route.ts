@@ -31,7 +31,21 @@ export async function POST(request: NextRequest) {
     },
   });
   const { error } = await client.auth.signInWithPassword(parsed.data);
-  if (error) return NextResponse.json({ error: "That email and password combination did not work." }, { status: 401 });
+  if (error) {
+    if (error.status === 404) {
+      return NextResponse.json({
+        error: "Supabase could not find this project endpoint. Check that the project URL and publishable key come from the same project.",
+      }, { status: 503 });
+    }
+    if (error.code === "email_not_confirmed") {
+      return NextResponse.json({
+        error: "Confirm this user's email in Supabase Authentication before signing in.",
+      }, { status: 401 });
+    }
+    return NextResponse.json({
+      error: "Supabase rejected these credentials. Check the Auth user's email and password for this project.",
+    }, { status: 401 });
+  }
   const { data: { user } } = await client.auth.getUser();
   if (user?.email?.toLowerCase() !== allowedEmail) {
     await client.auth.signOut();
