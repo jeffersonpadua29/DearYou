@@ -6,13 +6,13 @@ Dear You is a private Christmas-letter experience for creating thoughtful, perso
 
 ## The recipient experience
 
-Letters unfold chapter by chapter, from a sealed envelope and shared memories to words of appreciation, a personal letter, and hopes for the year ahead. Optional photographs, Spotify songs, audio recordings, and hidden surprises make each experience its own. Recipients can explore at their own pace and optionally send a private reply.
+Letters unfold chapter by chapter, from a sealed envelope and shared memories to words of appreciation, a personal letter, and hopes for the year ahead. Optional photographs, Spotify selections, recordings, ambient sound, and folded notes make each experience its own. Empty chapters are skipped. Each recipient can have a different opening composition, stationery palette, chapter order, and closing scene. Recipients can explore at their own pace and optionally send a private reply.
 
 Letters may be kept as drafts, shared immediately, or scheduled for a chosen date and time. A scheduled letter remains private until it is ready to open.
 
 ## The private desk
 
-The password-protected desk is for creating and editing recipient letters. It supports autosaved drafts, chapter customization and ordering, private media, previews, recipient links, scheduling, link revocation, open tracking, archived keepsakes, and private replies.
+The password-protected writing studio is where you create and edit recipient letters. Its Letter, Enclosures, Design, and Delivery sections keep writing, personal touches, and publishing in separate workspaces. Live preview opens the current draft exactly as the recipient will read it. It supports autosaved drafts, chapter customization and ordering, private media, recipient links, scheduling, link revocation, open tracking, archived keepsakes, and private replies.
 
 ## Privacy and technology
 

@@ -29,6 +29,10 @@ export type ExperienceContent = {
   letterImageUrl?: string;
   musicPath: string;
   musicUrl?: string;
+  ambiencePath?: string;
+  ambienceUrl?: string;
+  openingStyle?: "envelope" | "bookplate";
+  closingStyle?: "nightfall" | "postscript";
   signature: string;
   wishes: Wish[];
   closing: string;
@@ -78,6 +82,9 @@ export const DEFAULT_CONTENT: ExperienceContent = {
   letter: "",
   letterImagePath: "",
   musicPath: "",
+  ambiencePath: "",
+  openingStyle: "envelope",
+  closingStyle: "nightfall",
   signature: "With love,",
   wishes: [],
   closing: "I don't know exactly what next year will bring, or how much life will change for all of us.\n\nBut I'm grateful that, out of all the years we could have existed in, I got to share this one with you.\n\nMerry Christmas, and thank you for being part of my life.",

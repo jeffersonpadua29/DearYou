@@ -58,6 +58,8 @@ export async function POST(request: NextRequest) {
       letterImageUrl: undefined,
       musicPath: "",
       musicUrl: undefined,
+      ambiencePath: "",
+      ambienceUrl: undefined,
       memories: copiedContent.memories.map((memory) => {
         const duplicateMemory = { ...memory };
         delete duplicateMemory.imagePath;

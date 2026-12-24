@@ -17,6 +17,9 @@ const contentSchema = z.object({
   letter: z.string().max(30000),
   letterImagePath: z.string().max(500),
   musicPath: z.string().max(500),
+  ambiencePath: z.string().max(500).optional(),
+  openingStyle: z.enum(["envelope", "bookplate"]).optional(),
+  closingStyle: z.enum(["nightfall", "postscript"]).optional(),
   signature: z.string().max(160),
   wishes: z.array(z.object({ title: z.string().max(120), message: z.string().max(1000) })).max(30),
   closing: z.string().max(5000),
@@ -68,8 +71,9 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
   const mediaPaths = [
     content.letterImagePath,
     content.musicPath,
+    content.ambiencePath,
     ...content.memories.map((memory) => memory.imagePath ?? ""),
-  ].filter(Boolean);
+  ].filter((path): path is string => Boolean(path));
   const mediaPrefix = `${auth.user.id}/${id}/`;
   if (mediaPaths.some((path) => !path.startsWith(mediaPrefix) || path.split("/").includes("..") || path.includes("\\"))) {
     return NextResponse.json({ error: "A photo or recording does not belong to this letter." }, { status: 400 });

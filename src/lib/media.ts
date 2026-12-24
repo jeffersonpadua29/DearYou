@@ -10,11 +10,12 @@ export async function signedContentMedia(supabase: SupabaseClient, source: Exper
     const { data } = await supabase.storage.from("dear-you-media").createSignedUrl(memory.imagePath, SIGNED_MEDIA_TTL_SECONDS);
     memory.imageUrl = data?.signedUrl;
   }
-  for (const path of ["letterImagePath", "musicPath"] as const) {
+  for (const path of ["letterImagePath", "musicPath", "ambiencePath"] as const) {
     if (!content[path]) continue;
     const { data } = await supabase.storage.from("dear-you-media").createSignedUrl(content[path], SIGNED_MEDIA_TTL_SECONDS);
     if (path === "letterImagePath") content.letterImageUrl = data?.signedUrl;
-    else content.musicUrl = data?.signedUrl;
+    else if (path === "musicPath") content.musicUrl = data?.signedUrl;
+    else content.ambienceUrl = data?.signedUrl;
   }
   return content;
 }
