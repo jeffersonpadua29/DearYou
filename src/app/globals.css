@@ -1,0 +1,207 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap");
+@import "tailwindcss";
+
+:root {
+  --pine: #14251d;
+  --pine-soft: #1d3429;
+  --pine-bright: #294536;
+  --paper: #f0e9d8;
+  --paper-light: #f8f3e8;
+  --paper-shadow: #d7cdb6;
+  --ink: #292a23;
+  --ink-soft: #5f5a4d;
+  --wine: #762f39;
+  --gold: #c4a66a;
+  --gold-light: #e2cf9d;
+  --snow: #f7f4ed;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-hand: "Caveat", cursive;
+  --font-ui: "DM Sans", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--pine);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--paper-light);
+  background:
+    radial-gradient(ellipse at 48% 20%, rgba(52, 83, 63, 0.24), transparent 54%),
+    var(--pine);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  color: inherit;
+}
+
+::selection {
+  color: var(--pine);
+  background: var(--gold-light);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+}
+
+.paper-grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.paper-grain::after {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  content: "";
+  inset: 0;
+  opacity: 0.13;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+}
+
+.letter-markdown p {
+  margin: 0 0 1.2em;
+}
+
+.letter-markdown strong {
+  font-weight: 600;
+}
+
+.letter-markdown em {
+  font-style: italic;
+}
+
+.letter-markdown a {
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.letter-markdown ul,
+.letter-markdown ol {
+  margin: 0 0 1.2em;
+  padding-left: 1.5em;
+}
+
+.letter-markdown blockquote {
+  margin: 1.4em 0;
+  border-left: 1px solid #9a8055;
+  padding-left: 1em;
+  color: #665e4d;
+  font-style: italic;
+}
+
+.snow-field {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  inset: 0;
+  overflow: hidden;
+}
+
+.snow-flake {
+  position: absolute;
+  top: -12px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(248, 243, 232, 0.56);
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translate3d(22px, 110vh, 0);
+  }
+}
+
+.letter-scroll {
+  scrollbar-color: #b7a982 transparent;
+  scrollbar-width: thin;
+}
+
+.handwriting {
+  font-family: var(--font-hand);
+}
+
+.admin-input {
+  width: 100%;
+  border: 1px solid rgba(198, 180, 139, 0.28);
+  border-radius: 3px;
+  background: rgba(248, 243, 232, 0.05);
+  padding: 11px 12px;
+  color: var(--paper-light);
+  font-size: 14px;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.admin-input::placeholder {
+  color: rgba(240, 233, 216, 0.42);
+}
+
+.admin-input:focus {
+  border-color: var(--gold);
+  background: rgba(248, 243, 232, 0.08);
+  outline: none;
+}
+
+.admin-input option {
+  background: var(--pine);
+}
+
+.reader-paper {
+  background:
+    radial-gradient(ellipse at 22% 12%, rgba(255,255,255,.55), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(91,74,45,.018), rgba(91,74,45,.018) 1px, transparent 1px, transparent 4px),
+    var(--paper);
+  color: var(--ink);
+}
+
+.seal {
+  background: radial-gradient(circle at 34% 26%, color-mix(in srgb, var(--wine), white 22%), var(--wine) 59%, color-mix(in srgb, var(--wine), black 25%));
+  box-shadow: 0 7px 18px rgba(8, 15, 11, 0.32), inset 0 2px 3px rgba(255, 227, 203, 0.2);
+}
+
+.quiet-link {
+  color: var(--gold-light);
+  text-decoration-color: rgba(226, 207, 157, 0.45);
+  text-underline-offset: 4px;
+  transition: color 180ms ease;
+}
+
+.quiet-link:hover {
+  color: var(--paper-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
