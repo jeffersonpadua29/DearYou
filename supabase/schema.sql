@@ -68,6 +68,8 @@ revoke all on public.experiences from anon, authenticated;
 revoke all on public.replies from anon, authenticated;
 grant select, insert, update, delete on public.experiences to authenticated;
 grant select, delete on public.replies to authenticated;
+grant select, insert, update, delete on public.experiences to service_role;
+grant select, insert, update, delete on public.replies to service_role;
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values (

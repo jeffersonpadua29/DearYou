@@ -21,6 +21,11 @@ export async function GET() {
     .select(`${EXPERIENCE_SELECT}, replies(id, message, created_at, sender_name)`)
     .eq("creator_id", auth.user.id)
     .order("created_at", { ascending: false });
+  if (error?.code === "42501") {
+    return NextResponse.json({
+      error: "Dear You's database permissions are incomplete. Apply the latest supabase/schema.sql in your Supabase SQL Editor.",
+    }, { status: 503 });
+  }
   if (error) return NextResponse.json({ error: "Your letters could not be loaded." }, { status: 500 });
   const supabase = serviceClient();
   const experiences = await Promise.all(data.map(async (experience) => ({
